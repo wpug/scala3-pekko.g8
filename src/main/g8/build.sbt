@@ -21,7 +21,7 @@ Compile / scalacOptions ++= Seq(
 
 libraryDependencies ++= {
   val pekkoV = "2.0.0"
-  val logbackClassicV = "1.6.6"
+  val logbackClassicV = "1.6.8"
   Seq(
     "org.apache.pekko" %% "pekko-actor" % pekkoV,
     "org.apache.pekko" %% "pekko-slf4j" % pekkoV,
