@@ -33,5 +33,11 @@ libraryDependencies ++= {
 // Option needed for JDK >= 24, where “sun.misc.Unsafe” mechanisms were “terminally deprecated”, they will will be removed in JDK 26 (in March2026)
 //run / javaOptions += "--sun-misc-unsafe-memory-access=allow"
 
-Global / cancelable := true
+commands ++= Seq(
+  PekkoCommands.start,
+  PekkoCommands.status,
+  PekkoCommands.list,
+  PekkoCommands.stop,
+  PekkoCommands.stopAll
+)
 
