@@ -78,7 +78,7 @@ object PekkoCommands:
 
               try
                 source.getLines().foreach { line =>
-                  println(s"[$mainClass] $line")
+                  println(s"[\$mainClass] \$line")
                 }
               finally
                 source.close()
@@ -87,7 +87,7 @@ object PekkoCommands:
             outputThread.setDaemon(true)
             outputThread.start()
 
-            println(s"Started $mainClass, PID=$pid")
+            println(s"Started \$mainClass, PID=\$pid")
             s2
   }
   
@@ -100,9 +100,9 @@ object PekkoCommands:
           if process.isAlive then
             "RUNNING"
           else
-            s"STOPPED (exit code: ${process.exitValue()})"
+            s"STOPPED (exit code: \${process.exitValue()})"
 
-        println(s"PID=$pid | $status")
+        println(s"PID=\$pid | \$status")
       }
 
     state
@@ -115,19 +115,19 @@ object PekkoCommands:
       println("No running applications.")
     else
       processes.foreach { (pid, process) =>
-        println(s"PID=$pid")
+        println(s"PID=\$pid")
       }
 
     state
   }
 
   private def terminateProcess(pid: String, process: java.lang.Process): Unit =
-    println(s"Stopping PID=$pid")
+    println(s"Stopping PID=\$pid")
 
     process.destroy()
 
     if !process.waitFor(3, java.util.concurrent.TimeUnit.SECONDS) then
-      println(s"Force stopping PID=$pid")
+      println(s"Force stopping PID=\$pid")
       process.destroyForcibly()
       process.waitFor(1, java.util.concurrent.TimeUnit.SECONDS)
 
